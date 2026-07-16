@@ -89,7 +89,9 @@
 
     <ng-container matColumnDef="dateFinPrevue">
       <th mat-header-cell *matHeaderCellDef>Fin prévue</th>
-      <td mat-cell *matCellDef="let r" class="figure">{{ r.dateFinPrevue ?? '—' }}</td>
+      <td mat-cell *matCellDef="let r" class="figure">
+        {{ r.dateFinPrevue ? (r.dateFinPrevue | date: 'dd/MM/yyyy') : '—' }}
+      </td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

@@ -11,8 +11,18 @@
     gap: 4px;
     font-size: 0.85rem;
     text-decoration: none;
-    color: var(--mat-sys-primary);
+    color: var(--atelier-text-dim);
     margin-bottom: 8px;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      color: var(--atelier-gold-dim);
+    }
   }
 
   &__header {
@@ -38,6 +48,8 @@
   &__info {
     padding: 20px;
     margin-bottom: 16px;
+    border-radius: var(--atelier-radius-md);
+    border-top: 3px solid var(--atelier-ink-2);
   }
 
   &__info-grid {
@@ -55,7 +67,7 @@
 
   &__label {
     font-size: 0.78rem;
-    color: var(--mat-sys-on-surface-variant);
+    color: var(--atelier-text-dim);
     text-transform: uppercase;
     letter-spacing: 0.03em;
   }
@@ -75,6 +87,7 @@
   &__section {
     padding: 20px;
     margin-bottom: 16px;
+    border-radius: var(--atelier-radius-md);
   }
 
   &__section-header {
@@ -87,7 +100,10 @@
 
     h2 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--atelier-text-dim);
     }
   }
 
@@ -100,12 +116,12 @@
   }
 
   &__row--clickable:hover {
-    background: var(--mat-sys-surface-container-low);
+    background: var(--atelier-paper);
   }
 
   &__empty {
     text-align: center;
     padding: 24px 0;
-    color: var(--mat-sys-on-surface-variant);
+    color: var(--atelier-text-dim);
   }
 }

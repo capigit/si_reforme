@@ -8,7 +8,7 @@
   &__hint {
     margin: 0;
     font-size: 0.85rem;
-    color: var(--mat-sys-on-surface-variant);
+    color: var(--atelier-text-dim);
   }
 
   &__field {
@@ -17,7 +17,12 @@
 
   &__error {
     margin: 0;
-    color: var(--mat-sys-error);
+    color: var(--atelier-danger);
     font-size: 0.85rem;
+  }
+
+  button[mat-stroked-button] {
+    justify-content: flex-start;
+    text-align: left;
   }
 }

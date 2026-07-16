@@ -1,7 +1,5 @@
+<h1 class="reforme-form__title">{{ reformeId() ? 'Modifier la réforme' : 'Nouvelle réforme' }}</h1>
 <mat-card class="reforme-form">
-  <mat-card-header>
-    <mat-card-title>{{ reformeId() ? 'Modifier la réforme' : 'Nouvelle réforme' }}</mat-card-title>
-  </mat-card-header>
   <mat-card-content>
     <form [formGroup]="form" (ngSubmit)="submit()" class="reforme-form__grid">
       <mat-form-field class="reforme-form__full">
@@ -84,7 +82,7 @@
       </mat-form-field>
 
       <div class="reforme-form__full reforme-form__slider">
-        <label>Niveau d'avancement : {{ form.controls.niveauAvancement.value }}%</label>
+        <label>Niveau d'avancement : <span class="figure">{{ form.controls.niveauAvancement.value }}%</span></label>
         <mat-slider min="0" max="100" step="5" discrete>
           <input matSliderThumb formControlName="niveauAvancement" />
         </mat-slider>

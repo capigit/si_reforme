@@ -1,6 +1,12 @@
+.reforme-form__title {
+  max-width: 900px;
+  margin: 0 auto 16px;
+}
+
 .reforme-form {
   max-width: 900px;
   margin: 0 auto;
+  padding: 4px;
 
   &__grid {
     display: grid;
@@ -17,6 +23,13 @@
     flex-direction: column;
     gap: 4px;
     margin: 8px 0 16px;
+
+    label {
+      font-size: 0.78rem;
+      color: var(--atelier-text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
 
     mat-slider {
       width: 100%;

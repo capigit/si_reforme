@@ -40,7 +40,7 @@
   }
 
   &__row:hover {
-    background: var(--mat-sys-surface-container-low);
+    background: var(--atelier-paper);
   }
 
   &__avancement {
@@ -57,6 +57,6 @@
   &__empty {
     text-align: center;
     padding: 40px 0;
-    color: var(--mat-sys-on-surface-variant);
+    color: var(--atelier-text-dim);
   }
 }

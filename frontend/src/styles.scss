@@ -102,3 +102,10 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--atelier-ink);
   border-bottom: 3px solid var(--atelier-gold);
 }
+
+// Notifications (erreurs, session expirée...) — même encre de marque, action en or.
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--atelier-ink);
+  --mdc-snackbar-supporting-text-color: var(--atelier-text-on-ink);
+  --mat-snack-bar-button-color: var(--atelier-gold);
+}
