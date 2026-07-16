@@ -1,0 +1,36 @@
+// Design tokens — direction « L'Atelier »
+:root {
+  // Marque
+  --atelier-ink: #171b2e;
+  --atelier-ink-2: #2a2f55;
+  --atelier-gold: #e0a72e;
+  --atelier-gold-dim: #b9861f;
+  --atelier-paper: #eff1ee;
+  --atelier-paper-raised: #ffffff;
+  --atelier-line: #d8d9d2;
+  --atelier-line-dark: rgb(255 255 255 / 14%);
+  --atelier-text: #171b2e;
+  --atelier-text-dim: #5b5f6e;
+  --atelier-text-on-ink: #eff1ee;
+  --atelier-text-on-ink-dim: #b7bad0;
+
+  // Sémantique — délibérément distincte de l'accent or
+  --atelier-success: #3e8b5f;
+  --atelier-success-bg: #e3f0e7;
+  --atelier-warning: #a8681f;
+  --atelier-warning-bg: #f5e9d8;
+  --atelier-danger: #c4472e;
+  --atelier-danger-bg: #f8e4de;
+  --atelier-neutral: #63645f;
+  --atelier-neutral-bg: #e7e7e2;
+
+  // Typographie
+  --atelier-font-display: 'Atelier Display', 'URW Gothic', system-ui, sans-serif;
+  --atelier-font-body: 'Atelier Body', 'Clear Sans', system-ui, sans-serif;
+  --atelier-font-mono: 'Atelier Mono', 'PT Mono', ui-monospace, monospace;
+
+  // Forme
+  --atelier-radius-sm: 3px;
+  --atelier-radius-md: 4px;
+  --atelier-radius-lg: 6px;
+}

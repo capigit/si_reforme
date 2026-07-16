@@ -1,0 +1,104 @@
+@use '@angular/material' as mat;
+@use './styles/fonts';
+@use './styles/tokens';
+
+// Thème Material — direction « L'Atelier » : structure M3 standard (violet/jaune)
+// avec les tokens système remplacés par la marque (encre indigo + or), pour conserver
+// les comportements d'état (survol, focus, désactivé) tout en imposant nos couleurs.
+html {
+  height: 100%;
+  // Bandeau de titre des boîtes de dialogue — token de couleur du texte (le fond est
+  // posé plus bas, cette variable n'a pas d'équivalent "fond" côté Material).
+  --mat-dialog-subhead-color: var(--atelier-text-on-ink);
+  --mat-dialog-container-shape: 6px;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$yellow-palette,
+      ),
+      typography: (
+        plain-family: "'Atelier Body', 'Clear Sans', system-ui, sans-serif",
+        brand-family: "'Atelier Display', 'URW Gothic', system-ui, sans-serif",
+        bold-weight: 700,
+        regular-weight: 400,
+      ),
+      density: 0,
+    ),
+    $overrides: (
+      primary: #171b2e,
+      on-primary: #eff1ee,
+      primary-container: #d9dbe9,
+      on-primary-container: #171b2e,
+      inverse-primary: #b6bbdd,
+
+      tertiary: #e0a72e,
+      on-tertiary: #171b2e,
+      tertiary-container: #f5e9d8,
+      on-tertiary-container: #171b2e,
+
+      background: #eff1ee,
+      on-background: #171b2e,
+      surface: #eff1ee,
+      on-surface: #171b2e,
+      on-surface-variant: #5b5f6e,
+      surface-container-lowest: #ffffff,
+      surface-container-low: #f5f6f3,
+      surface-container: #ffffff,
+      surface-container-high: #e7e9e4,
+      surface-container-highest: #dfe1db,
+      inverse-surface: #171b2e,
+      inverse-on-surface: #eff1ee,
+
+      outline: #c9cbc4,
+      outline-variant: #dcded8,
+
+      error: #c4472e,
+      on-error: #ffffff,
+      error-container: #f8e4de,
+      on-error-container: #6c2717,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--atelier-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+// Chiffres et données tabulaires — l'alignement en colonne est la signature de l'app.
+.figure {
+  font-family: var(--atelier-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+// Emphase de marque ponctuelle (utilisée avec parcimonie : nav active, liens clés).
+.accent-gold {
+  color: var(--atelier-gold-dim);
+}
+
+// Les tableaux défilent horizontalement sur petit écran plutôt que de casser la mise en page.
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Bandeau de titre des boîtes de dialogue — même bandeau encre + or que le shell et la
+// connexion, pour que chaque point de saisie de l'app parle le même langage visuel.
+// Le fond est clippé aux coins arrondis par .mat-mdc-dialog-surface (overflow non "visible").
+.mat-mdc-dialog-container .mat-mdc-dialog-title {
+  background: var(--atelier-ink);
+  border-bottom: 3px solid var(--atelier-gold);
+}

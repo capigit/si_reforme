@@ -1,0 +1,39 @@
+.reforme-form {
+  max-width: 900px;
+  margin: 0 auto;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 4px 16px;
+  }
+
+  &__full {
+    grid-column: 1 / -1;
+  }
+
+  &__slider {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 8px 0 16px;
+
+    mat-slider {
+      width: 100%;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .reforme-form mat-card-content {
+    padding: 16px !important;
+  }
+}

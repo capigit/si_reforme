@@ -1,0 +1,54 @@
+@if (loading()) {
+  <div class="dashboard__loading">
+    <mat-spinner></mat-spinner>
+  </div>
+} @else if (summary(); as data) {
+  <h1 class="dashboard__title">Tableau de bord</h1>
+
+  <div class="dashboard__kpis">
+    <mat-card class="dashboard__kpi">
+      <span class="dashboard__kpi-value">{{ data.totalReformes }}</span>
+      <span class="dashboard__kpi-label">Réformes suivies</span>
+    </mat-card>
+    <mat-card class="dashboard__kpi">
+      <span class="dashboard__kpi-value">{{ data.totalActions }}</span>
+      <span class="dashboard__kpi-label">Actions / jalons</span>
+    </mat-card>
+    <mat-card class="dashboard__kpi">
+      <span class="dashboard__kpi-value">{{ data.avancementMoyen | number: '1.0-0' }}%</span>
+      <span class="dashboard__kpi-label">Avancement moyen</span>
+    </mat-card>
+    <mat-card class="dashboard__kpi dashboard__kpi--alert" [class.dashboard__kpi--danger]="data.actionsEnRetard > 0">
+      <span class="dashboard__kpi-value">{{ data.actionsEnRetard }}</span>
+      <span class="dashboard__kpi-label">Actions en retard</span>
+    </mat-card>
+  </div>
+
+  <div class="dashboard__charts">
+    <mat-card class="dashboard__chart-card">
+      <h2>Répartition des réformes par statut</h2>
+      <div class="dashboard__chart dashboard__chart--small">
+        <canvas
+          baseChart
+          [data]="statutChartData()"
+          [options]="doughnutOptions"
+          type="doughnut"
+        ></canvas>
+      </div>
+    </mat-card>
+
+    <mat-card class="dashboard__chart-card">
+      <h2>Avancement moyen par pôle</h2>
+      <div class="dashboard__chart">
+        <canvas baseChart [data]="poleChartData()" [options]="barOptions" type="bar"></canvas>
+      </div>
+    </mat-card>
+
+    <mat-card class="dashboard__chart-card">
+      <h2>Progression par axe stratégique</h2>
+      <div class="dashboard__chart">
+        <canvas baseChart [data]="axeChartData()" [options]="barOptions" type="bar"></canvas>
+      </div>
+    </mat-card>
+  </div>
+}

@@ -1,0 +1,47 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--atelier-font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge__mark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+
+.badge--neutral {
+  color: var(--atelier-neutral);
+
+  .badge__mark { background: var(--atelier-neutral); }
+}
+
+.badge--info {
+  color: var(--atelier-ink-2);
+
+  .badge__mark { background: var(--atelier-ink-2); }
+}
+
+.badge--success {
+  color: var(--atelier-success);
+
+  .badge__mark { background: var(--atelier-success); }
+}
+
+.badge--warn {
+  color: var(--atelier-warning);
+
+  .badge__mark { background: var(--atelier-warning); }
+}
+
+.badge--danger {
+  color: var(--atelier-danger);
+
+  .badge__mark { background: var(--atelier-danger); }
+}

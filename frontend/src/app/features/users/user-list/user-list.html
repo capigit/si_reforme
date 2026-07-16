@@ -1,0 +1,69 @@
+<div class="user-list__header">
+  <h1>Utilisateurs</h1>
+  <button mat-flat-button color="primary" (click)="openCreateDialog()">
+    <mat-icon>person_add</mat-icon>
+    Nouvel utilisateur
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="user-list__loading">
+    <mat-spinner></mat-spinner>
+  </div>
+} @else {
+  <div class="table-scroll">
+  <table mat-table [dataSource]="users()" class="user-list__table">
+    <ng-container matColumnDef="nom">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let u">{{ u.prenom }} {{ u.nom }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let u">{{ u.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="role">
+      <th mat-header-cell *matHeaderCellDef>Rôle</th>
+      <td mat-cell *matCellDef="let u">{{ roleLabel(u.role) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="pole">
+      <th mat-header-cell *matHeaderCellDef>Pôle</th>
+      <td mat-cell *matCellDef="let u">{{ u.poleNom ?? '—' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actif">
+      <th mat-header-cell *matHeaderCellDef>Statut</th>
+      <td mat-cell *matCellDef="let u">
+        <app-status-badge
+          [label]="u.actif ? 'Actif' : 'Désactivé'"
+          [tone]="u.actif ? 'success' : 'neutral'"
+        ></app-status-badge>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="derniereConnexion">
+      <th mat-header-cell *matHeaderCellDef>Dernière connexion</th>
+      <td mat-cell *matCellDef="let u" class="figure">
+        {{ u.derniereConnexion ? (u.derniereConnexion | date: 'dd/MM/yyyy HH:mm') : 'Jamais' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let u">
+        <button mat-icon-button (click)="openEditDialog(u)" title="Modifier">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button (click)="toggleActive(u)" [title]="u.actif ? 'Désactiver' : 'Activer'">
+          <mat-icon>{{ u.actif ? 'block' : 'check_circle' }}</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+  </div>
+}

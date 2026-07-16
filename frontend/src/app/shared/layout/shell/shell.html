@@ -1,0 +1,77 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    #sidenavEl
+    [mode]="sidenavMode()"
+    [opened]="sidenavOpened()"
+    (closed)="handsetSidenavOpen.set(false)"
+    class="shell__sidenav"
+    [class.shell__sidenav--collapsed]="railIsCollapsed()"
+  >
+    <div class="shell__sidenav-header">
+      <div class="shell__brand">
+        <span class="shell__brand-title">CTSP-RFP</span>
+        <span class="shell__brand-subtitle">Suivi des réformes</span>
+        <span class="shell__brand-rule"></span>
+      </div>
+      @if (!isHandset()) {
+        <button
+          mat-icon-button
+          class="shell__rail-toggle"
+          (click)="toggleRail()"
+          [matTooltip]="railCollapsed() ? 'Déplier le menu' : 'Replier le menu'"
+          matTooltipPosition="right"
+          [attr.aria-label]="railCollapsed() ? 'Déplier le menu' : 'Replier le menu'"
+        >
+          <mat-icon class="shell__rail-toggle-icon">chevron_left</mat-icon>
+        </button>
+      }
+    </div>
+    <mat-nav-list>
+      @for (item of visibleNavItems(); track item.path) {
+        <a
+          mat-list-item
+          [routerLink]="item.path"
+          routerLinkActive="shell__link-active"
+          (click)="onNavClick()"
+          [matTooltip]="item.label"
+          [matTooltipDisabled]="!railIsCollapsed()"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content #sidenavContentEl>
+    <mat-toolbar class="shell__toolbar">
+      @if (isHandset()) {
+        <button mat-icon-button (click)="toggleSidenav()" aria-label="Ouvrir le menu">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span class="shell__toolbar-title shell__toolbar-title--full">
+        Cellule Technique de Suivi des Programmes et de la Réforme des Finances Publiques
+      </span>
+      <span class="shell__toolbar-title shell__toolbar-title--short">CTSP-RFP</span>
+      <span class="shell__spacer"></span>
+      @if (authService.currentUser(); as user) {
+        <button mat-button [matMenuTriggerFor]="userMenu" class="shell__user-button">
+          <mat-icon>account_circle</mat-icon>
+          <span class="shell__user-name">{{ user.prenom }} {{ user.nom }}</span>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <div class="shell__user-role">{{ roleLabels[user.role] }}</div>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Déconnexion</span>
+          </button>
+        </mat-menu>
+      }
+    </mat-toolbar>
+    <main class="shell__content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

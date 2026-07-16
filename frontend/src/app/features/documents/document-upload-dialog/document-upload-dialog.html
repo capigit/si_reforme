@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Ajouter un document</h2>
+<mat-dialog-content class="document-upload-dialog">
+  <p class="document-upload-dialog__hint">Formats acceptés : PDF, Excel, Word (20 Mo maximum).</p>
+
+  <button mat-stroked-button type="button" (click)="fileInput.click()">
+    <mat-icon>attach_file</mat-icon>
+    {{ selectedFile()?.name ?? 'Choisir un fichier' }}
+  </button>
+  <input #fileInput type="file" hidden accept=".pdf,.xlsx,.xls,.docx,.doc" (change)="onFileSelected($event)" />
+
+  @if (data.actions.length > 0) {
+    <mat-form-field class="document-upload-dialog__field">
+      <mat-label>Associer à une action (optionnel)</mat-label>
+      <mat-select [(ngModel)]="actionId">
+        <mat-option [value]="null">Aucune action spécifique</mat-option>
+        @for (action of data.actions; track action.id) {
+          <mat-option [value]="action.id">{{ action.intitule }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+
+  @if (errorMessage()) {
+    <p class="document-upload-dialog__error">{{ errorMessage() }}</p>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Annuler</button>
+  <button mat-flat-button color="primary" type="button" [disabled]="uploading()" (click)="submit()">
+    Téléverser
+  </button>
+</mat-dialog-actions>

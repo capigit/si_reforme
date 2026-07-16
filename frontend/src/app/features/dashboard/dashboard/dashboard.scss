@@ -1,0 +1,78 @@
+.dashboard {
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: 80px 0;
+  }
+
+  &__title {
+    margin: 0 0 20px;
+  }
+
+  &__kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  &__kpi {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 4px;
+    border-radius: var(--atelier-radius-md);
+    border-top: 3px solid var(--atelier-ink-2);
+  }
+
+  &__kpi-value {
+    font-family: var(--atelier-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--atelier-ink);
+  }
+
+  &__kpi-label {
+    color: var(--atelier-text-dim);
+    font-size: 0.8rem;
+  }
+
+  &__kpi--danger {
+    border-top-color: var(--atelier-danger);
+  }
+
+  &__kpi--danger &__kpi-value {
+    color: var(--atelier-danger);
+  }
+
+  &__charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  &__chart-card {
+    padding: 16px;
+    border-radius: var(--atelier-radius-md);
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-family: var(--atelier-font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--atelier-text-dim);
+    }
+  }
+
+  &__chart {
+    position: relative;
+    height: 280px;
+
+    &--small {
+      height: 240px;
+    }
+  }
+}

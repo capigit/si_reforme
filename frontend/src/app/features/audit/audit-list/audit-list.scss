@@ -1,0 +1,30 @@
+.audit-list {
+  &__subtitle {
+    color: var(--atelier-text-dim);
+    margin-top: 0;
+  }
+
+  &__card {
+    padding: 8px 20px 4px;
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: 60px 0;
+  }
+
+  &__table {
+    width: 100%;
+  }
+
+  &__tag {
+    font-family: var(--atelier-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--atelier-ink-2);
+    background: var(--atelier-neutral-bg);
+    border-radius: var(--atelier-radius-sm);
+    padding: 2px 6px;
+  }
+}

@@ -1,0 +1,57 @@
+<h1>Journal d'audit</h1>
+<p class="audit-list__subtitle">Traçabilité des actions effectuées sur la plateforme.</p>
+
+<mat-card class="audit-list__card">
+  @if (loading()) {
+    <div class="audit-list__loading">
+      <mat-spinner></mat-spinner>
+    </div>
+  } @else {
+    <div class="table-scroll">
+    <table mat-table [dataSource]="logs()" class="audit-list__table">
+      <ng-container matColumnDef="dateAction">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let log" class="figure">{{ log.dateAction | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let log"><span class="audit-list__tag">{{ log.action }}</span></td>
+      </ng-container>
+
+      <ng-container matColumnDef="entite">
+        <th mat-header-cell *matHeaderCellDef>Entité</th>
+        <td mat-cell *matCellDef="let log" class="figure">
+          {{ log.entite }}{{ log.entiteId ? ' #' + log.entiteId : '' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="utilisateurId">
+        <th mat-header-cell *matHeaderCellDef>Utilisateur</th>
+        <td mat-cell *matCellDef="let log" class="figure">{{ log.utilisateurId ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="details">
+        <th mat-header-cell *matHeaderCellDef>Détails</th>
+        <td mat-cell *matCellDef="let log">{{ log.details ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="adresseIp">
+        <th mat-header-cell *matHeaderCellDef>Adresse IP</th>
+        <td mat-cell *matCellDef="let log" class="figure">{{ log.adresseIp ?? '—' }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    </div>
+
+    <mat-paginator
+      [length]="totalElements()"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[25, 50, 100]"
+      (page)="onPage($event)"
+    ></mat-paginator>
+  }
+</mat-card>

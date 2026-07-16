@@ -1,0 +1,239 @@
+.shell {
+  height: 100vh;
+  background: var(--atelier-paper);
+
+  // La marge du contenu est fixée directement en JS (cf. Shell.syncContentMargin()) plutôt
+  // que via le mécanisme interne de Material (non réactif hors ouverture/fermeture du
+  // drawer). On resynchronise ici sa transition CSS sur celle de la largeur du rail
+  // ci-dessous pour que les deux glissent ensemble.
+  ::ng-deep .mat-drawer-content {
+    transition: margin-left 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__sidenav {
+    width: 264px;
+    border-right: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--atelier-ink);
+    color: var(--atelier-text-on-ink);
+    transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+
+    // Material colore le texte des éléments de liste en `on-surface` (encre) au survol et
+    // au focus par défaut — invisible sur notre fond déjà encre. On force la même couleur
+    // claire que l'état repos, et on éclaircit le calque d'état pour un retour visible.
+    --mat-list-list-item-hover-label-text-color: var(--atelier-text-on-ink);
+    --mat-list-list-item-focus-label-text-color: var(--atelier-text-on-ink);
+    --mat-list-list-item-hover-state-layer-color: var(--atelier-text-on-ink);
+    --mat-list-list-item-focus-state-layer-color: var(--atelier-text-on-ink);
+    --mat-list-list-item-hover-state-layer-opacity: 0.08;
+    --mat-list-list-item-focus-state-layer-opacity: 0.1;
+
+    // États repos : mêmes tokens, pour ne dépendre d'aucune classe interne Material.
+    --mat-list-list-item-label-text-color: var(--atelier-text-on-ink);
+    --mat-list-list-item-leading-icon-color: var(--atelier-text-on-ink-dim);
+
+    // Le bouton de repli (icon-button) souffre du même défaut que le hamburger du bandeau :
+    // couleur par défaut = on-surface-variant, invisible sur fond encre.
+    --mat-icon-button-icon-color: var(--atelier-text-on-ink);
+    --mat-icon-button-state-layer-color: var(--atelier-text-on-ink);
+
+    // Material arrondit par défaut le coin droit du drawer (corner-large M3) : contraire à
+    // notre esthétique à angles francs, et visible en clair (fond de page) dans ce coin.
+    --mat-sidenav-container-shape: 0;
+
+    // Déclarées ici (pas seulement dans --collapsed) pour animer dans les deux sens : la
+    // transition doit être présente dans l'état d'ARRIVÉE pour jouer, replier ou déplier.
+    ::ng-deep .mat-mdc-list-item {
+      transition: padding 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    ::ng-deep .mdc-list-item__start {
+      transition: margin 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    ::ng-deep .mdc-list-item__content {
+      max-width: 240px !important;
+      opacity: 1 !important;
+      transition:
+        opacity 0.16s ease,
+        max-width 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  &__sidenav--collapsed {
+    width: 80px;
+
+    .shell__brand {
+      opacity: 0;
+      max-width: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .shell__rail-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    // Pas de token dédié pour ces marges (valeurs figées dans les styles compilés de
+    // mat-list) : on passe par ::ng-deep pour recentrer l'icône une fois le libellé masqué.
+    ::ng-deep .mat-mdc-list-item {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    ::ng-deep .mdc-list-item__start {
+      margin-left: 28px !important;
+      margin-right: 0 !important;
+    }
+
+    ::ng-deep .mdc-list-item__content {
+      opacity: 0 !important;
+      max-width: 0 !important;
+    }
+  }
+
+  &__sidenav-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__rail-toggle {
+    flex: 0 0 auto;
+    margin: 12px 12px 0 0;
+  }
+
+  &__rail-toggle-icon {
+    transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 20px 20px;
+    line-height: 1.3;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 220px;
+    opacity: 1;
+    transition:
+      opacity 0.16s ease,
+      max-width 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+      padding 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__brand-title {
+    font-family: var(--atelier-font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  &__brand-subtitle {
+    font-size: 0.78rem;
+    color: var(--atelier-text-on-ink-dim);
+    margin-top: 2px;
+  }
+
+  &__brand-rule {
+    display: block;
+    width: 44px;
+    height: 3px;
+    background: var(--atelier-gold);
+    margin-top: 14px;
+  }
+
+  &__link-active {
+    background: var(--atelier-ink-2) !important;
+
+    mat-icon,
+    span {
+      color: var(--atelier-gold) !important;
+    }
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--atelier-ink);
+    color: var(--atelier-text-on-ink);
+    font-family: var(--atelier-font-body);
+    font-size: 0.92rem;
+    gap: 4px;
+
+    // mat-toolbar re-projette sa propre couleur de texte vers les mat-button qu'il contient
+    // via une règle interne de forte spécificité qui lit CE token précis (pas `color` direct) —
+    // il faut donc le renseigner ici plutôt que de tenter de resurcharger le bouton lui-même.
+    --mat-toolbar-container-background-color: var(--atelier-ink);
+    --mat-toolbar-container-text-color: var(--atelier-text-on-ink);
+
+    // Le mat-icon-button (bouton hamburger mobile), lui, n'est pas repris par le toolbar :
+    // on le corrige directement (defaut = on-surface-variant, invisible sur fond encre).
+    --mat-icon-button-icon-color: var(--atelier-text-on-ink);
+    --mat-icon-button-state-layer-color: var(--atelier-text-on-ink);
+  }
+
+  &__toolbar-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__toolbar-title--short {
+    display: none;
+  }
+
+  &__spacer {
+    flex: 1 1 auto;
+  }
+
+  &__user-name {
+    margin-left: 4px;
+  }
+
+  &__content {
+    padding: 28px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  &__user-role {
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    color: var(--atelier-text-dim);
+  }
+}
+
+@media (max-width: 900px) {
+  .shell__toolbar-title--full {
+    display: none;
+  }
+
+  .shell__toolbar-title--short {
+    display: inline;
+  }
+}
+
+@media (max-width: 768px) {
+  .shell {
+    &__sidenav {
+      width: 264px;
+    }
+
+    &__content {
+      padding: 18px 16px;
+    }
+
+    &__user-name {
+      display: none;
+    }
+  }
+}

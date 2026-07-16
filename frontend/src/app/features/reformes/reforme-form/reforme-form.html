@@ -1,0 +1,101 @@
+<mat-card class="reforme-form">
+  <mat-card-header>
+    <mat-card-title>{{ reformeId() ? 'Modifier la réforme' : 'Nouvelle réforme' }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="reforme-form__grid">
+      <mat-form-field class="reforme-form__full">
+        <mat-label>Intitulé</mat-label>
+        <input matInput formControlName="intitule" />
+      </mat-form-field>
+
+      <mat-form-field class="reforme-form__full">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="3" formControlName="description"></textarea>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Pôle responsable</mat-label>
+        <mat-select formControlName="poleId" [disabled]="isChefPole">
+          @for (pole of poles(); track pole.id) {
+            <mat-option [value]="pole.id">{{ pole.nom }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Axe stratégique</mat-label>
+        <mat-select formControlName="axeStrategiqueId">
+          <mat-option [value]="null">Aucun</mat-option>
+          @for (axe of axes(); track axe.id) {
+            <mat-option [value]="axe.id">{{ axe.nom }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Structure porteuse</mat-label>
+        <mat-select formControlName="structurePorteuseId">
+          <mat-option [value]="null">Aucune</mat-option>
+          @for (structure of structures(); track structure.id) {
+            <mat-option [value]="structure.id">{{ structure.nom }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Responsable</mat-label>
+        <mat-select formControlName="responsableId">
+          <mat-option [value]="null">Non assigné</mat-option>
+          @for (user of users(); track user.id) {
+            <mat-option [value]="user.id">{{ user.prenom }} {{ user.nom }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Date de début</mat-label>
+        <input matInput [matDatepicker]="pickerDebut" formControlName="dateDebut" />
+        <mat-datepicker-toggle matIconSuffix [for]="pickerDebut"></mat-datepicker-toggle>
+        <mat-datepicker #pickerDebut></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Date de fin prévue</mat-label>
+        <input matInput [matDatepicker]="pickerFinPrevue" formControlName="dateFinPrevue" />
+        <mat-datepicker-toggle matIconSuffix [for]="pickerFinPrevue"></mat-datepicker-toggle>
+        <mat-datepicker #pickerFinPrevue></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Date de fin réelle</mat-label>
+        <input matInput [matDatepicker]="pickerFinReelle" formControlName="dateFinReelle" />
+        <mat-datepicker-toggle matIconSuffix [for]="pickerFinReelle"></mat-datepicker-toggle>
+        <mat-datepicker #pickerFinReelle></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Statut</mat-label>
+        <mat-select formControlName="statut">
+          @for (statut of allStatuts; track statut) {
+            <mat-option [value]="statut">{{ statutLabels[statut] }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="reforme-form__full reforme-form__slider">
+        <label>Niveau d'avancement : {{ form.controls.niveauAvancement.value }}%</label>
+        <mat-slider min="0" max="100" step="5" discrete>
+          <input matSliderThumb formControlName="niveauAvancement" />
+        </mat-slider>
+      </div>
+
+      <div class="reforme-form__actions reforme-form__full">
+        <button mat-button type="button" routerLink="/reformes">Annuler</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+          {{ reformeId() ? 'Enregistrer' : 'Créer la réforme' }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

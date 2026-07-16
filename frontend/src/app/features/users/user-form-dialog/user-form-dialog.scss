@@ -1,0 +1,10 @@
+.user-form-dialog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 16px;
+  width: min(420px, 85vw);
+}
+
+.user-form-dialog__full {
+  grid-column: 1 / -1;
+}

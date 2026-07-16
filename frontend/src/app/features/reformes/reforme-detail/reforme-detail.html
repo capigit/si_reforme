@@ -1,0 +1,156 @@
+@if (loading()) {
+  <div class="reforme-detail__loading">
+    <mat-spinner></mat-spinner>
+  </div>
+} @else if (reforme(); as r) {
+  <div class="reforme-detail__header">
+    <div>
+      <a routerLink="/reformes" class="reforme-detail__back">
+        <mat-icon>arrow_back</mat-icon>
+        Retour aux réformes
+      </a>
+      <h1>{{ r.intitule }}</h1>
+      <app-status-badge [label]="statutLabel(r.statut)" [code]="r.statut"></app-status-badge>
+    </div>
+    <div class="reforme-detail__header-actions">
+      <button mat-stroked-button (click)="exportSynthesePdf()" [disabled]="exporting()">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Exporter la synthèse
+      </button>
+      @if (canEdit()) {
+        <button mat-flat-button color="primary" [routerLink]="['/reformes', r.id, 'modifier']">
+          <mat-icon>edit</mat-icon>
+          Modifier
+        </button>
+      }
+    </div>
+  </div>
+
+  <mat-card class="reforme-detail__info">
+    <div class="reforme-detail__info-grid">
+      <div>
+        <span class="reforme-detail__label">Pôle responsable</span>
+        <span>{{ r.poleNom }}</span>
+      </div>
+      <div>
+        <span class="reforme-detail__label">Axe stratégique</span>
+        <span>{{ r.axeStrategiqueNom ?? '—' }}</span>
+      </div>
+      <div>
+        <span class="reforme-detail__label">Structure porteuse</span>
+        <span>{{ r.structurePorteuseNom ?? '—' }}</span>
+      </div>
+      <div>
+        <span class="reforme-detail__label">Responsable</span>
+        <span>{{ r.responsableNom ?? '—' }}</span>
+      </div>
+      <div>
+        <span class="reforme-detail__label">Date de début</span>
+        <span class="figure">{{ r.dateDebut ? (r.dateDebut | date: 'dd/MM/yyyy') : '—' }}</span>
+      </div>
+      <div>
+        <span class="reforme-detail__label">Date de fin prévue</span>
+        <span class="figure">{{ r.dateFinPrevue ? (r.dateFinPrevue | date: 'dd/MM/yyyy') : '—' }}</span>
+      </div>
+    </div>
+
+    <div class="reforme-detail__avancement">
+      <span class="reforme-detail__label">Niveau d'avancement : <span class="figure">{{ r.niveauAvancement }}%</span></span>
+      <mat-progress-bar mode="determinate" [value]="r.niveauAvancement"></mat-progress-bar>
+    </div>
+
+    @if (r.description) {
+      <div class="reforme-detail__description">
+        <span class="reforme-detail__label">Description</span>
+        <p>{{ r.description }}</p>
+      </div>
+    }
+  </mat-card>
+
+  <mat-card class="reforme-detail__section">
+    <div class="reforme-detail__section-header">
+      <h2>Actions et jalons</h2>
+      @if (canManageActions()) {
+        <button mat-stroked-button (click)="openActionDialog(null)">
+          <mat-icon>add</mat-icon>
+          Ajouter une action
+        </button>
+      }
+    </div>
+
+    <div class="table-scroll">
+    <table mat-table [dataSource]="actions()" class="reforme-detail__table">
+      <ng-container matColumnDef="intitule">
+        <th mat-header-cell *matHeaderCellDef>Intitulé</th>
+        <td mat-cell *matCellDef="let a">{{ a.intitule }}</td>
+      </ng-container>
+      <ng-container matColumnDef="responsable">
+        <th mat-header-cell *matHeaderCellDef>Responsable</th>
+        <td mat-cell *matCellDef="let a">{{ a.responsableNom ?? '—' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="echeance">
+        <th mat-header-cell *matHeaderCellDef>Échéance</th>
+        <td mat-cell *matCellDef="let a" class="figure">{{ a.echeance ? (a.echeance | date: 'dd/MM/yyyy') : '—' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="etat">
+        <th mat-header-cell *matHeaderCellDef>État</th>
+        <td mat-cell *matCellDef="let a">
+          <app-status-badge [label]="etatLabel(a.etatExecution)" [code]="a.etatExecution"></app-status-badge>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="actionColumns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: actionColumns"
+        (click)="canManageActions() && openActionDialog(row)"
+        [class.reforme-detail__row--clickable]="canManageActions()"
+      ></tr>
+    </table>
+    </div>
+    @if (actions().length === 0) {
+      <p class="reforme-detail__empty">Aucune action enregistrée pour cette réforme.</p>
+    }
+  </mat-card>
+
+  <mat-card class="reforme-detail__section">
+    <div class="reforme-detail__section-header">
+      <h2>Documents</h2>
+      @if (canManageActions()) {
+        <button mat-stroked-button (click)="openDocumentDialog()">
+          <mat-icon>upload_file</mat-icon>
+          Ajouter un document
+        </button>
+      }
+    </div>
+
+    <div class="table-scroll">
+    <table mat-table [dataSource]="documents()" class="reforme-detail__table">
+      <ng-container matColumnDef="nomFichier">
+        <th mat-header-cell *matHeaderCellDef>Fichier</th>
+        <td mat-cell *matCellDef="let d">{{ d.nomFichier }}</td>
+      </ng-container>
+      <ng-container matColumnDef="uploadePar">
+        <th mat-header-cell *matHeaderCellDef>Ajouté par</th>
+        <td mat-cell *matCellDef="let d">{{ d.uploadeParNom ?? '—' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="dateUpload">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let d" class="figure">{{ d.dateUpload | date: 'dd/MM/yyyy HH:mm' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let d">
+          <button mat-icon-button (click)="downloadDocument(d)" title="Télécharger">
+            <mat-icon>download</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="documentColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: documentColumns"></tr>
+    </table>
+    </div>
+    @if (documents().length === 0) {
+      <p class="reforme-detail__empty">Aucun document associé à cette réforme.</p>
+    }
+  </mat-card>
+}

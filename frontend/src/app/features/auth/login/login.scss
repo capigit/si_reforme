@@ -1,0 +1,64 @@
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--atelier-ink);
+  background-image:
+    linear-gradient(180deg, var(--atelier-ink) 0%, var(--atelier-ink-2) 320%);
+
+  &__card {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 4px 4px;
+    border-radius: var(--atelier-radius-lg);
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 4px;
+  }
+
+  &__title {
+    font-family: var(--atelier-font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--atelier-ink);
+  }
+
+  &__subtitle {
+    font-size: 0.82rem;
+    color: var(--atelier-text-dim);
+    margin-top: 4px;
+  }
+
+  &__rule {
+    display: block;
+    width: 48px;
+    height: 4px;
+    background: var(--atelier-gold);
+    margin-top: 14px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__error {
+    color: var(--mat-sys-error);
+    font-size: 0.85rem;
+    margin: 0 0 8px;
+  }
+
+  &__submit {
+    margin-top: 8px;
+    height: 42px;
+    border-radius: var(--atelier-radius-md);
+  }
+}

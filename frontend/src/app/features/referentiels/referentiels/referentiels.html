@@ -1,0 +1,74 @@
+<h1>Référentiels</h1>
+
+<mat-card class="referentiels__card">
+  <mat-tab-group>
+    <mat-tab [label]="'Pôles (' + poles().length + ')'">
+      <div class="referentiels__panel">
+        <div class="referentiels__panel-header">
+          <button mat-flat-button color="primary" (click)="openDialog('pole', null)">
+            <mat-icon>add</mat-icon>
+            Ajouter un pôle
+          </button>
+        </div>
+
+        <mat-list class="referentiels__list">
+          @for (pole of poles(); track pole.id) {
+            <mat-list-item (click)="openDialog('pole', pole)" class="referentiels__item">
+              <span matListItemTitle>{{ pole.nom }}</span>
+              <span matListItemLine>{{ pole.description }}</span>
+            </mat-list-item>
+          }
+        </mat-list>
+        @if (poles().length === 0) {
+          <p class="referentiels__empty">Aucun pôle enregistré.</p>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab [label]="'Axes stratégiques (' + axes().length + ')'">
+      <div class="referentiels__panel">
+        <div class="referentiels__panel-header">
+          <button mat-flat-button color="primary" (click)="openDialog('axe', null)">
+            <mat-icon>add</mat-icon>
+            Ajouter un axe
+          </button>
+        </div>
+
+        <mat-list class="referentiels__list">
+          @for (axe of axes(); track axe.id) {
+            <mat-list-item (click)="openDialog('axe', axe)" class="referentiels__item">
+              <span matListItemTitle>{{ axe.nom }}</span>
+              <span matListItemLine>{{ axe.description }}</span>
+            </mat-list-item>
+          }
+        </mat-list>
+        @if (axes().length === 0) {
+          <p class="referentiels__empty">Aucun axe stratégique enregistré.</p>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab [label]="'Structures porteuses (' + structures().length + ')'">
+      <div class="referentiels__panel">
+        <div class="referentiels__panel-header">
+          <button mat-flat-button color="primary" (click)="openDialog('structure', null)">
+            <mat-icon>add</mat-icon>
+            Ajouter une structure
+          </button>
+        </div>
+
+        <mat-list class="referentiels__list">
+          @for (structure of structures(); track structure.id) {
+            <mat-list-item (click)="openDialog('structure', structure)" class="referentiels__item">
+              <span matListItemTitle>{{ structure.nom }}</span>
+              <span matListItemLine>{{ structure.sigle }}</span>
+            </mat-list-item>
+          }
+        </mat-list>
+        @if (structures().length === 0) {
+          <p class="referentiels__empty">Aucune structure porteuse enregistrée.</p>
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</mat-card>

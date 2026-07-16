@@ -1,0 +1,33 @@
+.referentiels__card {
+  padding: 4px 20px 12px;
+}
+
+.referentiels__panel {
+  padding: 20px 4px;
+}
+
+.referentiels__panel-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.referentiels__list {
+  ::ng-deep .mat-mdc-list-item {
+    border-bottom: 1px solid var(--atelier-line);
+  }
+
+  ::ng-deep .mat-mdc-list-item:last-child {
+    border-bottom: none;
+  }
+}
+
+.referentiels__item {
+  cursor: pointer;
+}
+
+.referentiels__empty {
+  text-align: center;
+  padding: 24px 0;
+  color: var(--atelier-text-dim);
+}
