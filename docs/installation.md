@@ -1,4 +1,4 @@
-# Procédure d'installation — MVP CTSP-RFP
+# Procédure d'installation — Jalon
 
 ## Prérequis
 

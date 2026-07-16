@@ -1,4 +1,4 @@
-# Architecture — MVP CTSP-RFP
+# Architecture — Jalon
 
 ## Vue d'ensemble
 

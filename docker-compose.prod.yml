@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ctsprfp}
+      POSTGRES_USER: ${DB_USER:-ctsprfp}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?La variable DB_PASSWORD doit être définie dans .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-ctsprfp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ctsprfp
+
+  backend:
+    image: ghcr.io/capigit/ctsp-backend:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-ctsprfp}
+      DB_USER: ${DB_USER:-ctsprfp}
+      DB_PASSWORD: ${DB_PASSWORD:?La variable DB_PASSWORD doit être définie dans .env}
+      JWT_SECRET: ${JWT_SECRET:?La variable JWT_SECRET doit être définie dans .env}
+      JWT_ACCESS_EXPIRATION_MS: ${JWT_ACCESS_EXPIRATION_MS:-1800000}
+      JWT_REFRESH_EXPIRATION_MS: ${JWT_REFRESH_EXPIRATION_MS:-604800000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?La variable CORS_ALLOWED_ORIGINS doit être définie dans .env}
+      STORAGE_LOCATION: /data/documents
+      SEED_ENABLED: ${SEED_ENABLED:-true}
+    volumes:
+      - documents_data:/data/documents
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    networks:
+      - ctsprfp
+
+networks:
+  ctsprfp:
+
+volumes:
+  postgres_data:
+  documents_data:

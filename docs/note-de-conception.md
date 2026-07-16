@@ -1,8 +1,8 @@
-# Note de conception — MVP CTSP-RFP
+# Note de conception — Jalon
 
 ## 1. Contexte et objectif
 
-Ce document constitue le **Livrable 1** du MVP du Système d'Information de Suivi des Programmes et de la Réforme des Finances Publiques (CTSP-RFP). Il présente l'architecture retenue, les choix technologiques et le modèle de données, conformément au cahier des charges fonctionnel et technique.
+Ce document constitue le **Livrable 1** de Jalon, Système d'Information de Suivi des Réformes. Il présente l'architecture retenue, les choix technologiques et le modèle de données, conformément au cahier des charges fonctionnel et technique.
 
 ## 2. Architecture générale
 

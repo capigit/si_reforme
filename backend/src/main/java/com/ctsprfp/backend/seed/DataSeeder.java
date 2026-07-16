@@ -87,7 +87,7 @@ public class DataSeeder implements CommandLineRunner {
             log.info("Données déjà présentes, seed ignoré.");
             return;
         }
-        log.info("Initialisation des données de démonstration CTSP-RFP...");
+        log.info("Initialisation des données de démonstration Jalon...");
 
         List<Pole> poles = seedPoles();
         List<AxeStrategique> axes = seedAxes();
@@ -427,7 +427,7 @@ public class DataSeeder implements CommandLineRunner {
             pdf.open();
             pdf.add(new Paragraph(title));
             pdf.add(new Paragraph(reformeTitre));
-            pdf.add(new Paragraph("Document de démonstration généré automatiquement — CTSP-RFP."));
+            pdf.add(new Paragraph("Document de démonstration généré automatiquement — Jalon."));
             pdf.close();
             return out.toByteArray();
         } catch (DocumentException ex) {

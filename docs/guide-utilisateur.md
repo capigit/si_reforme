@@ -1,4 +1,4 @@
-# Guide utilisateur — MVP CTSP-RFP
+# Guide utilisateur — Jalon
 
 ## Comptes de démonstration
 

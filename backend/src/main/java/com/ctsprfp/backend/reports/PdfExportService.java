@@ -33,7 +33,7 @@ public class PdfExportService {
             PdfWriter.getInstance(document, out);
             document.open();
 
-            document.add(new Paragraph("Synthèse de réforme — CTSP-RFP", TITLE_FONT));
+            document.add(new Paragraph("Synthèse de réforme — Jalon", TITLE_FONT));
             document.add(new Paragraph(r.getIntitule(), SECTION_FONT));
             document.add(blankLine());
 
@@ -93,7 +93,7 @@ public class PdfExportService {
             PdfWriter.getInstance(document, out);
             document.open();
 
-            document.add(new Paragraph("État global des réformes — CTSP-RFP", TITLE_FONT));
+            document.add(new Paragraph("État global des réformes — Jalon", TITLE_FONT));
             document.add(blankLine());
 
             PdfPTable table = new PdfPTable(7);

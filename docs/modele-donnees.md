@@ -1,4 +1,4 @@
-# Modèle de données — MVP CTSP-RFP
+# Modèle de données — Jalon
 
 Schéma versionné via Flyway : `backend/src/main/resources/db/migration/V1__init_schema.sql`.
 

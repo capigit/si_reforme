@@ -1,6 +1,6 @@
-# CTSP-RFP — MVP du Système d'Information de Suivi des Réformes
+# Jalon — Système d'Information de Suivi des Réformes
 
-MVP du Système d'Information de Suivi des Programmes et de la Réforme des Finances Publiques (CTSP-RFP), destiné à valider l'architecture, les choix technologiques et les principaux processus métiers avant la construction d'un système complet.
+Jalon est une plateforme de suivi des réformes et programmes : gestion des réformes, actions/jalons, tableau de bord, GED documentaire et rapports d'avancement, avec habilitations par rôle et par pôle.
 
 ## Stack technique
 

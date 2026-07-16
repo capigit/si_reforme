@@ -1,4 +1,4 @@
-# Procédure de déploiement — MVP CTSP-RFP
+# Procédure de déploiement — Jalon
 
 Ce document décrit le déploiement du MVP sur un serveur (VM, Data Center SOGEB, infrastructure gouvernementale) via Docker. Il complète [installation.md](installation.md), centré sur l'usage local/développement.
 
